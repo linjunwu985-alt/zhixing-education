@@ -1,0 +1,43 @@
+/* 每个阶段、读者和检索条目都有与其相关的配图或情境示意。 */
+.module-media { margin: 0 0 15px; min-width: 0; }
+.module-media-picture { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 3px; background: #302b30 url('illustration-comic-v2.png') no-repeat; background-size: 400% auto; }
+.module-media-caption, .module-media-real-credit { display: block; margin-top: 6px; color: #d0c7d0; font-size: 12px; line-height: 1.4; }
+.module-media-real-credit a { color: #ffb3cd; text-decoration: underline; }
+.module-media-anatomy img { display: block; width: 100%; max-height: 220px; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; border-radius: 3px; }
+.module-media-anatomy img[hidden] { display: none; }
+.module-media-failed { display: grid; place-items: center; width: 100%; min-height: 80px; padding: 12px; color: #ddd4db; background: #303036; font-size: 12px; text-align: center; }
+#age-framework-content .module-media { float: right; width: min(38%, 320px); margin: 0 0 20px 28px; }
+#age-framework-content .age-framework-card::after { content: ""; display: block; clear: both; }
+.audience-media { display: block; width: 100%; }
+.audience-card { min-width: 0; }
+@media(max-width:600px) { #age-framework-content .module-media { float: none; width: 100%; margin: 0 0 20px; } .audience-media .module-media-caption { font-size: 11px; } }
+
+.article-card .module-media { width: 100%; margin-bottom: 5px; }
+
+/* 克制边角与分层：图片保留真实比例，让文字和图片成为同一阅读单元。 */
+#age-framework-content .age-framework-card,
+.audience-card, .unified-card, .article-card { border-radius: 5px; }
+.module-media-caption, .module-media-real-credit { margin-top: 7px; }
+@media (max-width: 600px) {
+  #age-framework-content .module-media { width: min(68%, 260px); }
+  .unified-card .module-media, .article-card .module-media {
+    float: right; width: min(38%, 132px); margin: 0 0 12px 16px;
+  }
+  .article-card { display: flow-root; }
+  .article-card > p, .article-card > h3 { margin: 0 0 8px; }
+  .unified-card::after, .article-card::after { content: ""; display: block; clear: both; }
+}
+
+.module-media-photo { display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:3px; background:#302b30; }
+.module-media-caption a { color:#e0b2c3; text-underline-offset:2px; }
+
+.module-media-photo[hidden] { display:none; }
+
+/* 搜索结果的视频封面来自原视频首帧；不可用时显示文字，避免误认情境图片。 */
+.unified-video-preview { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:16 / 9; margin:0 0 15px; overflow:hidden; background:#e8e1db; color:#665a57; border-radius:3px; }
+.unified-video-preview .unified-video-image { display:block; width:100%; height:100%; object-fit:contain; }
+.unified-video-preview .unified-video-image.unified-video-sprite { position:absolute; top:0; width:1000%; height:1000%; max-width:none; object-fit:fill; }
+.unified-video-preview .unified-video-image[hidden], .unified-video-preview .unified-video-placeholder[hidden] { display:none; }
+.unified-video-preview .unified-video-placeholder { position:absolute; inset:0; display:grid; place-items:center; font-size:14px; font-weight:650; }
+@media (max-width:600px) { .unified-video-preview { float:right; width:min(38%, 132px); margin:0 0 12px 16px; } }
+.unified-video-series { position:absolute; left:8px; bottom:8px; padding:3px 7px; background:#242124d9; color:#fff; font-size:11px; border-radius:3px; }
