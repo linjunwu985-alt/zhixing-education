@@ -23,9 +23,9 @@
     const caption=node.parentElement?.querySelector('.module-media-caption');
     if(caption){caption.textContent=en?'Illustrative scene':'情境示意';caption.lang=en?'en':'zh-Hans';}
   }
-  const scenePhoto={0:'family',1:'friends',3:'period',4:'consultation',6:'classroom',7:'accessible'};
+  const scenePhoto={0:'family',1:'friends',2:'privacy',3:'period',4:'consultation',5:'pills',6:'classroom',7:'accessible'};
   const sensitive = item => /性侵|侵害|暴力|骚扰|感染|艾滋|梅毒|疾病|避孕|怀孕|安全套|性行为|裸照|勒索|abuse|violence|infection|disease|pregnan|contracep|condom|hiv/i.test([item?.title,item?.summary].join(' '));
-  const photoAltEn={family:'A parent and child talking at home',friends:'Friends talking together',accessible:'Friends spending time together',period:'Period supplies',consultation:'A healthcare professional and a visitor talking',classroom:'A puberty education lesson in Uganda'};
+  const photoAltEn={family:'A parent and child talking at home',friends:'Friends talking together',accessible:'Friends spending time together',period:'Period supplies',consultation:'A healthcare professional and a visitor talking',classroom:'A puberty education lesson in Uganda',privacy:'A notebook and laptop on a desk',pills:'A pill blister pack on a blue background'};
   function photo(index, inButton=false) {
     const media=window.LEARNING_PHOTOS?.[scenePhoto[index]];
     if(!media)return inButton?comicInButton(index):comic(index);
@@ -110,7 +110,7 @@
       const item=entryFor(card), index=inferScene(item,card);
       // Never add a detailed anatomical diagram outside the adult stage.
       const canUseDiagram=window.AGE_STAGE?.get()==='adult' && item?.illustration?.url && item.illustration.sourceUrl && item.illustration.licenseUrl;
-      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):(sensitive(item)?comic(index):photo(index)));
+      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):photo(index));
     });
   }
   function mountArticles(){
@@ -118,7 +118,7 @@
       if(card.dataset.moduleMedia)return;
       const item=entryFor(card), index=inferScene(item,card);
       const canUseDiagram=window.AGE_STAGE?.get()==='adult' && item?.illustration?.url && item.illustration.sourceUrl && item.illustration.licenseUrl;
-      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):(sensitive(item)?comic(index):photo(index)));
+      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):photo(index));
     });
   }
   const mount=()=>{mountStages();mountAudiences();mountResults();mountArticles();};

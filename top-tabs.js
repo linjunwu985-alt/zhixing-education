@@ -38,6 +38,8 @@
       const origin = window.ZHIXING_TOPIC_ORIGIN;
       return origin?.articleId === id && links.some(link => link.getAttribute('href') === origin.hash) ? origin.hash : '#library';
     }
+    if (hash === '#library' || hash === '#resources') return '#knowledge';
+    if (hash.startsWith('#zx-') || hash === '#home-directory' || hash.startsWith('#topic/')) return '#home';
     return hash;
   }
   // Edge hints appear only where tabs are hidden beyond the visible row.
